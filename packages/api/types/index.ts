@@ -51,9 +51,8 @@ export interface QueryOptions {
 /**
  * Type guard for Axios errors
  */
-export const isAxiosError = (error: unknown): error is AxiosError => {
-  return (error as AxiosError).isAxiosError === true;
-};
+export const isAxiosError = (error: unknown): error is AxiosError =>
+  (error as AxiosError).isAxiosError === true;
 
 /**
  * Extract error message from various error types
@@ -63,11 +62,10 @@ export const getErrorMessage = (error: unknown): string => {
     const apiError = error.response?.data as ApiError | undefined;
     return apiError?.message || error.message;
   }
-  
+
   if (error instanceof Error) {
     return error.message;
   }
-  
+
   return "An unexpected error occurred";
 };
-

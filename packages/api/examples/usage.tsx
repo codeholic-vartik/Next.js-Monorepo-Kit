@@ -3,12 +3,7 @@
  * This file demonstrates common patterns and use cases
  */
 
-import {
-  QueryProvider,
-  useApiQuery,
-  useApiMutation,
-  useApiInfinite,
-} from "@repo/api";
+import { QueryProvider, useApiMutation, useApiQuery } from "@repo/api";
 import { useQueryClient } from "@tanstack/react-query";
 
 // ============================================================================
@@ -19,9 +14,7 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <QueryProvider showDevtools={true}>
-          {children}
-        </QueryProvider>
+        <QueryProvider showDevtools={true}>{children}</QueryProvider>
       </body>
     </html>
   );
@@ -43,9 +36,15 @@ export function UserProfile({ userId }: { userId: string }) {
     endpoint: `/users/${userId}`,
   });
 
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
-  if (!data) return null;
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+  if (error) {
+    return <div>Error: {error.message}</div>;
+  }
+  if (!data) {
+    return null;
+  }
 
   return (
     <div>
@@ -70,14 +69,11 @@ export function CreateUserForm() {
   const createUser = useApiMutation<User, CreateUserDto>({
     endpoint: "/users",
     method: "POST",
-    onSuccess: (newUser) => {
+    onSuccess: (_newUser) => {
       // Invalidate users list to refetch
       queryClient.invalidateQueries({ queryKey: ["users"] });
-      console.log("User created:", newUser);
     },
-    onError: (error) => {
-      console.error("Failed to create user:", error);
-    },
+    onError: (_error) => {},
   });
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -93,13 +89,11 @@ export function CreateUserForm() {
   return (
     <form onSubmit={handleSubmit}>
       <input name="name" placeholder="Name" required />
-      <input name="email" type="email" placeholder="Email" required />
-      <button type="submit" disabled={createUser.isPending}>
+      <input name="email" placeholder="Email" required type="email" />
+      <button disabled={createUser.isPending} type="submit">
         {createUser.isPending ? "Creating..." : "Create User"}
       </button>
-      {createUser.error && (
-        <p className="error">{createUser.error.message}</p>
-      )}
+      {createUser.error && <p className="error">{createUser.error.message}</p>}
       {createUser.isSuccess && (
         <p className="success">User created successfully!</p>
       )}
@@ -142,9 +136,9 @@ export function EditUserForm({ user }: { user: User }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input name="name" defaultValue={user.name} />
-      <input name="email" type="email" defaultValue={user.email} />
-      <button type="submit" disabled={updateUser.isPending}>
+      <input defaultValue={user.name} name="name" />
+      <input defaultValue={user.email} name="email" type="email" />
+      <button disabled={updateUser.isPending} type="submit">
         {updateUser.isPending ? "Updating..." : "Update"}
       </button>
     </form>
@@ -171,8 +165,8 @@ export function DeleteUserButton({ userId }: { userId: string }) {
 
   return (
     <button
-      onClick={() => deleteUser.mutate({})}
       disabled={deleteUser.isPending}
+      onClick={() => deleteUser.mutate({})}
     >
       {deleteUser.isPending ? "Deleting..." : "Delete User"}
     </button>
@@ -189,15 +183,15 @@ export function DeleteUserButton({ userId }: { userId: string }) {
  *   pages: Array<PaginatedResponse<T>>,
  *   pageParams: Array<number>
  * }
- * 
+ *
  * Example usage:
- * 
+ *
  * const { data, fetchNextPage, hasNextPage } = useApiInfinite<Product>({
  *   queryKey: ["products"],
  *   endpoint: "/products",
  *   pageSize: 20,
  * });
- * 
+ *
  * data?.pages.forEach(page => {
  *   page.data.forEach(product => console.log(product));
  * });
@@ -221,8 +215,12 @@ export function SearchUsers({ searchTerm }: { searchTerm: string }) {
     enabled: searchTerm.length > 0,
   });
 
-  if (!searchTerm) return <p>Start typing to search...</p>;
-  if (isLoading) return <div>Searching...</div>;
+  if (!searchTerm) {
+    return <p>Start typing to search...</p>;
+  }
+  if (isLoading) {
+    return <div>Searching...</div>;
+  }
 
   return (
     <div>
@@ -257,15 +255,15 @@ export function TodoItem({ todo }: { todo: Todo }) {
       const previousTodos = queryClient.getQueryData<Todo[]>(["todos"]);
 
       // Optimistically update
-      queryClient.setQueryData<Todo[]>(["todos"], (old) => {
-        return old?.map((t) =>
+      queryClient.setQueryData<Todo[]>(["todos"], (old) =>
+        old?.map((t) =>
           t.id === todo.id ? { ...t, completed: !t.completed } : t
-        );
-      });
+        )
+      );
 
       return { previousTodos };
     },
-    onError: (err, newTodo, context) => {
+    onError: (_err, _newTodo, context) => {
       // Rollback on error
       if (context?.previousTodos) {
         queryClient.setQueryData(["todos"], context.previousTodos);
@@ -292,7 +290,7 @@ export function TodoItem({ todo }: { todo: Todo }) {
 // ============================================================================
 
 import { getQueryClient, prefetchQuery } from "@repo/api";
-import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 export async function UsersPage() {
   const queryClient = getQueryClient();
@@ -344,4 +342,3 @@ export function ProtectedDataFetch() {
 
   return <div>{JSON.stringify(data)}</div>;
 }
-

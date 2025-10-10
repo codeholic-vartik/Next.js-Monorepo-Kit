@@ -1,7 +1,6 @@
 import {
-  useInfiniteQuery,
   type UseInfiniteQueryOptions,
-  type UseInfiniteQueryResult,
+  useInfiniteQuery,
 } from "@tanstack/react-query";
 import type { AxiosRequestConfig } from "axios";
 import { apiRequest } from "../lib/axios";
@@ -9,7 +8,7 @@ import type { PaginatedResponse } from "../types";
 
 /**
  * Generic hook for infinite scroll/pagination using React Query
- * 
+ *
  * @example
  * const {
  *   data,
@@ -42,8 +41,8 @@ export const useApiInfinite = <TData = unknown, TError = Error>({
     number
   >,
   "queryKey" | "queryFn" | "getNextPageParam" | "initialPageParam"
->) => {
-  return useInfiniteQuery<
+>) =>
+  useInfiniteQuery<
     PaginatedResponse<TData>,
     TError,
     PaginatedResponse<TData>,
@@ -51,8 +50,8 @@ export const useApiInfinite = <TData = unknown, TError = Error>({
     number
   >({
     queryKey,
-    queryFn: async ({ pageParam }) => {
-      return apiRequest<PaginatedResponse<TData>>({
+    queryFn: async ({ pageParam }) =>
+      apiRequest<PaginatedResponse<TData>>({
         url: endpoint,
         method: "GET",
         params: {
@@ -61,8 +60,7 @@ export const useApiInfinite = <TData = unknown, TError = Error>({
           ...config?.params,
         },
         ...config,
-      });
-    },
+      }),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       const { page, totalPages } = lastPage.meta;
@@ -70,5 +68,3 @@ export const useApiInfinite = <TData = unknown, TError = Error>({
     },
     ...options,
   });
-};
-

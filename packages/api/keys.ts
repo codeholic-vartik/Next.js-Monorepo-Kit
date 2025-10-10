@@ -18,4 +18,3 @@ export const keys = () =>
       NEXT_PUBLIC_API_TIMEOUT: process.env.NEXT_PUBLIC_API_TIMEOUT,
     },
   });
-

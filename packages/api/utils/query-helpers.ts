@@ -1,11 +1,11 @@
-import { type QueryClient } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import type { AxiosRequestConfig } from "axios";
 import { apiRequest } from "../lib/axios";
 
 /**
  * Prefetch data on the server or client
  * Useful for SSR/SSG scenarios
- * 
+ *
  * @example
  * // In a Next.js Server Component
  * const queryClient = getQueryClient();
@@ -40,7 +40,7 @@ export const prefetchQuery = async <TData = unknown>(
 /**
  * Invalidate queries by key
  * Useful after mutations to refetch data
- * 
+ *
  * @example
  * const queryClient = useQueryClient();
  * await invalidateQueries(queryClient, ['users']);
@@ -55,7 +55,7 @@ export const invalidateQueries = async (
 /**
  * Set query data manually
  * Useful for optimistic updates
- * 
+ *
  * @example
  * const queryClient = useQueryClient();
  * setQueryData(queryClient, ['user', userId], newUserData);
@@ -70,7 +70,7 @@ export const setQueryData = <TData = unknown>(
 
 /**
  * Get query data from cache
- * 
+ *
  * @example
  * const queryClient = useQueryClient();
  * const cachedUser = getQueryData<User>(queryClient, ['user', userId]);
@@ -78,13 +78,11 @@ export const setQueryData = <TData = unknown>(
 export const getQueryData = <TData = unknown>(
   queryClient: QueryClient,
   queryKey: unknown[]
-): TData | undefined => {
-  return queryClient.getQueryData<TData>(queryKey);
-};
+): TData | undefined => queryClient.getQueryData<TData>(queryKey);
 
 /**
  * Remove queries from cache
- * 
+ *
  * @example
  * const queryClient = useQueryClient();
  * removeQueries(queryClient, ['users']);
@@ -98,7 +96,7 @@ export const removeQueries = (
 
 /**
  * Reset queries to initial state
- * 
+ *
  * @example
  * const queryClient = useQueryClient();
  * await resetQueries(queryClient, ['users']);
@@ -109,4 +107,3 @@ export const resetQueries = async (
 ) => {
   await queryClient.resetQueries({ queryKey });
 };
-

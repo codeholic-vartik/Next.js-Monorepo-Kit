@@ -1,40 +1,36 @@
 // Axios client
-export { apiClient, apiRequest } from "./lib/axios";
 
-// Query client
-export { createQueryClient, getQueryClient } from "./lib/query-client";
-
-// Hooks
-export { useApiQuery, useApiQueryWithError } from "./hooks/use-api-query";
+export { useApiInfinite } from "./hooks/use-api-infinite";
 export {
   useApiMutation,
   useApiMutationWithError,
 } from "./hooks/use-api-mutation";
-export { useApiInfinite } from "./hooks/use-api-infinite";
 
+// Hooks
+export { useApiQuery, useApiQueryWithError } from "./hooks/use-api-query";
+// Environment keys
+export { keys } from "./keys";
+export { apiClient, apiRequest } from "./lib/axios";
+// Query client
+export { createQueryClient, getQueryClient } from "./lib/query-client";
 // Provider
 export { QueryProvider } from "./provider/query-provider";
 
-// Utils
-export {
-  prefetchQuery,
-  invalidateQueries,
-  setQueryData,
-  getQueryData,
-  removeQueries,
-  resetQueries,
-} from "./utils/query-helpers";
-
 // Types
 export type {
-  ApiResponse,
   ApiError,
-  PaginationMeta,
+  ApiResponse,
   PaginatedResponse,
+  PaginationMeta,
   QueryOptions,
 } from "./types";
-export { isAxiosError, getErrorMessage } from "./types";
-
-// Environment keys
-export { keys } from "./keys";
-
+export { getErrorMessage, isAxiosError } from "./types";
+// Utils
+export {
+  getQueryData,
+  invalidateQueries,
+  prefetchQuery,
+  removeQueries,
+  resetQueries,
+  setQueryData,
+} from "./utils/query-helpers";

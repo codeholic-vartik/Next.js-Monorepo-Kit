@@ -1,4 +1,4 @@
-import { QueryClient, type DefaultOptions } from "@tanstack/react-query";
+import { type DefaultOptions, QueryClient } from "@tanstack/react-query";
 
 /**
  * Default options for React Query
@@ -27,28 +27,25 @@ const queryConfig: DefaultOptions = {
  * Create a new QueryClient instance
  * Use this in your app's root provider
  */
-export const createQueryClient = () => {
-  return new QueryClient({
+export const createQueryClient = () =>
+  new QueryClient({
     defaultOptions: queryConfig,
   });
-};
 
 /**
  * Singleton QueryClient for server-side usage
  * Important: Only use on the server, create new instances on the client
  */
-let browserQueryClient: QueryClient | undefined = undefined;
+let browserQueryClient: QueryClient | undefined;
 
 export const getQueryClient = () => {
   if (typeof window === "undefined") {
     // Server: always create a new query client
     return createQueryClient();
-  } else {
-    // Browser: create a new query client if we don't have one
-    if (!browserQueryClient) {
-      browserQueryClient = createQueryClient();
-    }
-    return browserQueryClient;
   }
+  // Browser: create a new query client if we don't have one
+  if (!browserQueryClient) {
+    browserQueryClient = createQueryClient();
+  }
+  return browserQueryClient;
 };
-

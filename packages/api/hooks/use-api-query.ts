@@ -1,7 +1,7 @@
 import {
-  useQuery,
   type UseQueryOptions,
   type UseQueryResult,
+  useQuery,
 } from "@tanstack/react-query";
 import type { AxiosRequestConfig } from "axios";
 import { apiRequest } from "../lib/axios";
@@ -9,7 +9,7 @@ import { getErrorMessage } from "../types";
 
 /**
  * Generic hook for GET requests using React Query
- * 
+ *
  * @example
  * const { data, isLoading, error } = useApiQuery<User[]>({
  *   queryKey: ['users'],
@@ -28,19 +28,17 @@ export const useApiQuery = <TData = unknown, TError = Error>({
 } & Omit<
   UseQueryOptions<TData, TError>,
   "queryKey" | "queryFn"
->): UseQueryResult<TData, TError> => {
-  return useQuery<TData, TError>({
+>): UseQueryResult<TData, TError> =>
+  useQuery<TData, TError>({
     queryKey,
-    queryFn: async () => {
-      return apiRequest<TData>({
+    queryFn: async () =>
+      apiRequest<TData>({
         url: endpoint,
         method: "GET",
         ...config,
-      });
-    },
+      }),
     ...options,
   });
-};
 
 /**
  * Hook for GET requests with automatic error message extraction
@@ -58,4 +56,3 @@ export const useApiQueryWithError = <TData = unknown>(props: {
     errorMessage: query.error ? getErrorMessage(query.error) : null,
   };
 };
-

@@ -21,7 +21,7 @@ interface QueryProviderProps {
 /**
  * React Query Provider component
  * Wrap your app with this component to enable React Query
- * 
+ *
  * @example
  * // In your root layout
  * export default function RootLayout({ children }) {
@@ -49,12 +49,8 @@ export function QueryProvider({
     <QueryClientProvider client={queryClient}>
       {children}
       {showDevtools && (
-        <ReactQueryDevtools
-          initialIsOpen={false}
-          position={devtoolsPosition}
-        />
+        <ReactQueryDevtools initialIsOpen={false} position={devtoolsPosition} />
       )}
     </QueryClientProvider>
   );
 }
-

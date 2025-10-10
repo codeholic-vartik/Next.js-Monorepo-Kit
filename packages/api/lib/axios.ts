@@ -15,10 +15,7 @@ const getBaseURL = () => {
 
 // Get API timeout with fallback
 const getTimeout = () => {
-  const timeout = 
-    env.NEXT_PUBLIC_API_TIMEOUT || 
-    env.API_TIMEOUT || 
-    "30000";
+  const timeout = env.NEXT_PUBLIC_API_TIMEOUT || env.API_TIMEOUT || "30000";
   return Number.parseInt(timeout, 10);
 };
 
@@ -49,9 +46,7 @@ apiClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 /**
@@ -59,9 +54,7 @@ apiClient.interceptors.request.use(
  * Handle common error scenarios
  */
 apiClient.interceptors.response.use(
-  (response) => {
-    return response;
-  },
+  (response) => response,
   (error: AxiosError) => {
     // Handle common HTTP errors
     if (error.response) {
@@ -69,28 +62,21 @@ apiClient.interceptors.response.use(
         case 401:
           // Unauthorized - redirect to login or refresh token
           if (typeof window !== "undefined") {
-            console.error("Unauthorized access - token may be invalid");
             // You can dispatch a logout action here
           }
           break;
         case 403:
-          console.error("Forbidden - insufficient permissions");
           break;
         case 404:
-          console.error("Resource not found");
           break;
         case 500:
-          console.error("Server error");
           break;
         default:
-          console.error(`API Error: ${error.response.status}`);
       }
     } else if (error.request) {
-      // Request made but no response
-      console.error("No response from server");
+      // Request was made but no response received
     } else {
-      // Something else happened
-      console.error("Request error:", error.message);
+      // Error setting up the request
     }
 
     return Promise.reject(error);
@@ -100,10 +86,7 @@ apiClient.interceptors.response.use(
 /**
  * Generic request function with type safety
  */
-export const apiRequest = async <T>(
-  config: AxiosRequestConfig
-): Promise<T> => {
+export const apiRequest = async <T>(config: AxiosRequestConfig): Promise<T> => {
   const response = await apiClient.request<T>(config);
   return response.data;
 };
-

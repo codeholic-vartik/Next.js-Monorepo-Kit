@@ -11,6 +11,7 @@
       "!packages/design-system/lib",
       "!packages/design-system/hooks",
       "!packages/collaboration/config.ts",
+      "!packages/*/examples",
       "!docs/components/ui",
       "!docs/lib",
       "!docs/hooks",
@@ -18,5 +19,21 @@
       "!apps/email/.react-email",
       "!packages/cms/basehub-types.d.ts"
     ]
+  },
+  "linter": {
+    "rules": {
+      "performance": {
+        "noBarrelFile": "off"
+      },
+      "style": {
+        "noMagicNumbers": "off"
+      },
+      "suspicious": {
+        "noConsole": "warn"
+      },
+      "nursery": {
+        "useConsistentTypeDefinitions": "off"
+      }
+    }
   }
 }
