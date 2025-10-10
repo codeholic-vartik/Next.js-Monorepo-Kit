@@ -1,0 +1,9 @@
+{
+  "*.{js,jsx,ts,tsx,mjs,cjs}": [
+    "pnpm run fix"
+  ],
+  "*.{json,md,mdx,css,html,yml,yaml}": [
+    "pnpm run fix"
+  ]
+}
+
