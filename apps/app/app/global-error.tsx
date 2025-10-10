@@ -2,7 +2,6 @@
 
 import { Button } from "@repo/design-system/components/ui/button";
 import { fonts } from "@repo/design-system/lib/fonts";
-import { captureException } from "@sentry/nextjs";
 import type NextError from "next/error";
 import { useEffect } from "react";
 
@@ -13,14 +12,21 @@ type GlobalErrorProperties = {
 
 const GlobalError = ({ error, reset }: GlobalErrorProperties) => {
   useEffect(() => {
-    captureException(error);
+    console.error("Global error:", error);
   }, [error]);
 
   return (
     <html className={fonts} lang="en">
-      <body>
-        <h1>Oops, something went wrong</h1>
-        <Button onClick={() => reset()}>Try again</Button>
+      <body className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <h1 className="mb-4 font-bold text-2xl">
+            Oops, something went wrong
+          </h1>
+          <p className="mb-4 text-gray-600">
+            We apologize for the inconvenience
+          </p>
+          <Button onClick={() => reset()}>Try again</Button>
+        </div>
       </body>
     </html>
   );

@@ -1,4 +1,3 @@
-import { AuthProvider } from "@repo/auth/provider";
 import type { ThemeProviderProps } from "next-themes";
 import { Toaster } from "./components/ui/sonner";
 import { TooltipProvider } from "./components/ui/tooltip";
@@ -12,15 +11,10 @@ type DesignSystemProviderProperties = ThemeProviderProps & {
 
 export const DesignSystemProvider = ({
   children,
-  privacyUrl,
-  termsUrl,
-  helpUrl,
   ...properties
 }: DesignSystemProviderProperties) => (
   <ThemeProvider {...properties}>
-    <AuthProvider helpUrl={helpUrl} privacyUrl={privacyUrl} termsUrl={termsUrl}>
-      <TooltipProvider>{children}</TooltipProvider>
-      <Toaster />
-    </AuthProvider>
+    <TooltipProvider>{children}</TooltipProvider>
+    <Toaster />
   </ThemeProvider>
 );
