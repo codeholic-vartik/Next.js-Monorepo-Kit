@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit --emitDeclarationOnly false"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.62.11",
+    "@tanstack/react-query": "^5.90.6",
     "@tanstack/react-query-devtools": "^5.62.11",
     "@t3-oss/env-nextjs": "^0.13.8",
     "axios": "^1.7.9",
